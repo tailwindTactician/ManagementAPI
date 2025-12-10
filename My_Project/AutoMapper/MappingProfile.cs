@@ -1,38 +1,32 @@
 ﻿using AutoMapper;
 using My_Project.DTO_S;
 using My_Project.Entiti_s;
-namespace My_Project.AutoMapper;
 
-public class MappingProfile : Profile
+namespace Inventory.Mapping
 {
-    public MappingProfile()
+    public class AutoMapperProfile : Profile
     {
-        CreateMap<Category, CategoryDto>();
-        CreateMap<CategoryCreateDto, Category>();
+        public AutoMapperProfile()
+        {
+            CreateMap<CategoryCreateDto, Category>();
+            CreateMap<Category, CategoryDto>();
 
-        CreateMap<Product, ProductDto>()
-            .ForMember(d => d.Name, o => o.MapFrom(s => s.Category != null ? s.Category.Name : null))
-            .ForMember(d => d.CategoryId, o => o.MapFrom(s => s.CategoryId));
+            CreateMap<ProductCreateDto, Product>();
+            CreateMap<Product, ProductDto>();
 
-        CreateMap<ProductDto, Product>()
-            .ForMember(d => d.CategoryId, o => o.MapFrom(s => s.CategoryId));
+            CreateMap<SupplierCreateDto, Supplier>();
+            CreateMap<Supplier, SupplierDto>();
 
-        CreateMap<ProductCreateDto, Product>();
+            CreateMap<SupplyItemDto, SupplyProduct>()
+                .ForMember(d => d.ProductId, opt => opt.MapFrom(s => s.ProductId))
+                .ForMember(d => d.Quantity, opt => opt.MapFrom(s => s.Quantity));
 
-        CreateMap<Supplier, SupplierDto>();
-        CreateMap<SupplierCreateDto, Supplier>();
+            CreateMap<SupplyProduct, SupplyItemDto>()
+                .ForMember(d => d.ProductId, opt => opt.MapFrom(s => s.ProductId))
+                .ForMember(d => d.Quantity, opt => opt.MapFrom(s => s.Quantity));
 
-        CreateMap<SupplyProduct, SupplyItemDto>()
-            .ForMember(d => d.ProductId, o => o.MapFrom(s => s.ProductId))
-            .ForMember(d => d.Quantity, o => o.MapFrom(s => s.Quantity));
-
-        CreateMap<SupplyItemDto, SupplyProduct>()
-            .ForMember(d => d.ProductId, o => o.MapFrom(s => s.ProductId))
-            .ForMember(d => d.Quantity, o => o.MapFrom(s => s.Quantity));
-
-        CreateMap<Supply, SupplyDto>()
-            .ForMember(d => d.Items, o => o.MapFrom(s => s.SupplyProducts));
-
-        CreateMap<SupplyCreateDto, Supply>();
+            CreateMap<Supply, SupplyDto>()
+                .ForMember(d => d.Items, opt => opt.MapFrom(s => s.SupplyProducts));
+        }
     }
 }
